@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tu preparación para la sesión 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --fondo: oklch(1 0 0);
+    --tinta: oklch(0.2101 0.0318 264.6645);
+    --card: oklch(1 0 0);
+    --primario: oklch(0.6716 0.1368 48.5130);
+    --sobre-primario: oklch(1 0 0);
+    --secundario: oklch(0.5360 0.0398 196.0280);
+    --muted: oklch(0.9670 0.0029 264.5419);
+    --suave: oklch(0.5510 0.0234 264.3637);
+    --acento: oklch(0.9491 0 0);
+    --borde: oklch(0.9276 0.0058 264.5313);
+    --tinte: color-mix(in oklch, var(--primario) 10%, white);
+    --radio: 0.75rem;
+    --sombra: 0px 1px 4px 0px hsl(0 0% 0% / 0.05), 0px 1px 2px -1px hsl(0 0% 0% / 0.05);
+    --sombra-lg: 0px 1px 4px 0px hsl(0 0% 0% / 0.05), 0px 4px 6px -1px hsl(0 0% 0% / 0.05);
+    --sombra-xl: 0px 1px 4px 0px hsl(0 0% 0% / 0.05), 0px 8px 10px -1px hsl(0 0% 0% / 0.05);
+  }
+  :root[data-theme=dark] { color-scheme: dark; --fondo: oklch(0.1797 0.0043 308.1928); --tinta: oklch(0.8109 0 0); --card: oklch(0.1822 0 0);
+      --primario: oklch(0.7214 0.1337 49.9802); --sobre-primario: oklch(0.1797 0.0043 308.1928);
+      --secundario: oklch(0.5940 0.0443 196.0233); --muted: oklch(0.2520 0 0); --suave: oklch(0.6268 0 0);
+      --acento: oklch(0.3211 0 0); --borde: oklch(0.2520 0 0);
+      --tinte: color-mix(in oklch, var(--primario) 18%, var(--card)); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { color-scheme: dark; --fondo: oklch(0.1797 0.0043 308.1928); --tinta: oklch(0.8109 0 0); --card: oklch(0.1822 0 0);
+      --primario: oklch(0.7214 0.1337 49.9802); --sobre-primario: oklch(0.1797 0.0043 308.1928);
+      --secundario: oklch(0.5940 0.0443 196.0233); --muted: oklch(0.2520 0 0); --suave: oklch(0.6268 0 0);
+      --acento: oklch(0.3211 0 0); --borde: oklch(0.2520 0 0);
+      --tinte: color-mix(in oklch, var(--primario) 18%, var(--card)); } }
+
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+    color: var(--tinta); background: var(--fondo); line-height: 1.65; font-size: 17px; overflow-x: clip;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 80px; }
+
+  header.hero { position: relative; background: var(--muted); padding: 64px 20px 72px; overflow: hidden; }
+  .hero-in { max-width: 760px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero::before { content: ""; position: absolute; top: -120px; right: -90px; width: 300px; height: 300px; border-radius: 50%; background: var(--primario); }
+  .hero::after { content: ""; position: absolute; top: 165px; right: 40px; width: 80px; height: 80px; border-radius: 50%; background: var(--secundario); }
+  .hero h1 { font-weight: 800; font-size: clamp(2.5rem, 7vw, 4rem); line-height: 1.04; letter-spacing: -0.04em; margin: 0 0 22px; }
+  .hero h1 span {
+    display: inline-block; background: var(--primario); color: var(--sobre-primario);
+    padding: 0 .28em .06em; border-radius: var(--radio); box-shadow: var(--sombra-xl); transform: rotate(-2deg);
+  }
+  .hero p { margin: 0; max-width: 560px; font-size: 1.15rem; color: var(--suave); }
+  .ola { display: block; width: 100%; height: 22px; margin-top: -1px; color: var(--muted); }
+
+  nav.indice { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  nav.indice a {
+    text-decoration: none; color: var(--tinta); background: var(--card); border: 1px solid var(--borde);
+    border-radius: 999px; padding: 6px 16px; font-size: .92rem; font-weight: 600; box-shadow: var(--sombra);
+    transition: background .15s, color .15s;
+  }
+  nav.indice a:hover { background: var(--primario); color: var(--sobre-primario); border-color: var(--primario); }
+
+  section.bloque { margin-top: 64px; scroll-margin-top: 20px; }
+  .pill {
+    display: inline-block; background: var(--primario); color: var(--sobre-primario);
+    font-weight: 600; font-size: .9rem; padding: 4px 14px; border-radius: 999px; margin-bottom: 14px;
+  }
+  h2 { font-weight: 800; font-size: clamp(1.9rem, 5vw, 2.5rem); line-height: 1.08; letter-spacing: -0.035em; margin: 0 0 18px; }
+  h3 { font-weight: 700; font-size: 1.3rem; letter-spacing: -0.015em; margin: 30px 0 10px; }
+  h4 { font-size: 1.05rem; margin: 20px 0 6px; color: var(--secundario); font-weight: 700; }
+  .card > h4:first-child, .card > h3:first-child { margin-top: 0; }
+  p { margin: 0 0 12px; }
+  ul, ol { padding-left: 22px; margin: 0 0 12px; }
+  li { margin-bottom: 6px; }
+  li::marker { color: var(--primario); font-weight: 700; }
+  a { color: var(--primario); font-weight: 600; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--borde); border-radius: calc(var(--radio) + 4px);
+    padding: 22px 24px; margin: 18px 0; box-shadow: var(--sombra-lg);
+  }
+  .card.rosa { background: var(--tinte); border-color: transparent; box-shadow: none; }
+  .nota { color: var(--suave); font-size: .93rem; font-weight: 400; }
+
+  .checks { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 8px; }
+  .checks label {
+    display: flex; align-items: center; gap: 10px; cursor: pointer; min-height: 44px;
+    background: var(--card); border: 2px solid var(--borde); border-radius: var(--radio);
+    padding: 10px 14px; font-weight: 500; user-select: none; box-shadow: var(--sombra);
+    transition: border-color .15s, background .15s;
+  }
+  .checks label:hover { border-color: var(--primario); }
+  .checks input { width: 18px; height: 18px; accent-color: var(--primario); margin: 0; flex: none; }
+  .checks label:has(input:checked) { border-color: var(--primario); background: var(--tinte); }
+  .checks input:focus-visible { outline: 3px solid color-mix(in oklch, var(--primario) 50%, transparent); outline-offset: 2px; }
+  .checks.frases label { flex: 1 1 100%; }
+  @media (min-width: 620px) { .checks.frases label { flex: 1 1 calc(50% - 10px); } }
+
+  .oculto { display: none; }
+  .aparece { animation: aparecer .25s ease; }
+  @keyframes aparecer { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .aparece { animation: none; } * { transition: none !important; } }
+
+  .modulo h4 { font-size: 1.2rem; color: var(--tinta); }
+  .frase-probar {
+    margin-top: 14px; padding: 10px 16px; border-left: 4px solid var(--primario); background: var(--tinte);
+    border-radius: 0 var(--radio) var(--radio) 0; font-style: italic;
+  }
+  .vacio { color: var(--suave); font-style: italic; }
+
+  .regla { font-size: 1.08rem; background: var(--card); border: 2px dashed var(--primario); border-radius: var(--radio); padding: 18px 20px; margin: 12px 0; }
+  .regla .hueco { display: inline-block; min-width: 54px; border-bottom: 2px solid var(--tinta); text-align: center; }
+
+  .boton {
+    display: inline-block; background: var(--primario); color: var(--sobre-primario); text-decoration: none;
+    padding: 9px 18px; border-radius: var(--radio); font-weight: 600; font-size: .95rem; margin: 6px 6px 4px 0;
+    box-shadow: var(--sombra-lg); transition: filter .15s;
+  }
+  .boton:hover { filter: brightness(.93); }
+
+  details.faq { background: var(--card); border: 1px solid var(--borde); border-radius: var(--radio); padding: 14px 18px; margin: 10px 0; box-shadow: var(--sombra); }
+  details.faq summary { cursor: pointer; font-weight: 600; }
+  details.faq summary::marker { color: var(--primario); }
+  details.faq[open] summary { margin-bottom: 8px; color: var(--primario); }
+
+  .final { background: var(--secundario); color: oklch(1 0 0); border-radius: calc(var(--radio) + 8px); padding: 32px 28px; margin-top: 64px; box-shadow: var(--sombra-xl); }
+  .final h2 { color: oklch(1 0 0); }
+  .final ul { list-style: none; padding: 0; font-size: 1.1rem; font-weight: 500; }
+  .final li::before { content: "☐  "; }
+  footer { text-align: center; color: var(--suave); font-size: .85rem; margin-top: 40px; }
+  @media (max-width: 600px) { .hero::after { display: none; } .hero::before { width: 200px; height: 200px; top: -90px; right: -80px; } }
+  @media print { nav.indice, .checks { display: none; } .oculto { display: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="hero-in">
+  <h1>Tu preparación<br>para la <span>sesión 1</span></h1>
+  <p>Todo lo que necesitás hacer antes de que nos veamos, paso a paso y solo con lo que te toca a vos.</p>
+  <nav class="indice">
+    <a href="#para-que">Para qué sirve</a>
+    <a href="#antes">Antes de empezar</a>
+    <a href="#reflexion">Tu reflexión</a>
+    <a href="#fuentes">Tus fuentes</a>
+    <a href="#entro-salio">Entró y salió</a>
+    <a href="#faq">Dudas</a>
+    <a href="#listo">¡Listo!</a>
+  </nav>
+</div>
+</header>
+<svg class="ola" viewBox="0 0 1200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 11 Q 25 0 50 11 T 100 11 T 150 11 T 200 11 T 250 11 T 300 11 T 350 11 T 400 11 T 450 11 T 500 11 T 550 11 T 600 11 T 650 11 T 700 11 T 750 11 T 800 11 T 850 11 T 900 11 T 950 11 T 1000 11 T 1050 11 T 1100 11 T 1150 11 T 1200 11 V0 H0 Z" fill="currentColor"/><path d="M0 11 Q 25 0 50 11 T 100 11 T 150 11 T 200 11 T 250 11 T 300 11 T 350 11 T 400 11 T 450 11 T 500 11 T 550 11 T 600 11 T 650 11 T 700 11 T 750 11 T 800 11 T 850 11 T 900 11 T 950 11 T 1000 11 T 1050 11 T 1100 11 T 1150 11 T 1200 11" fill="none" stroke="currentColor" stroke-width="0" vector-effect="non-scaling-stroke"/></svg>
+
+<main class="wrap">
+
+  <!-- 1. PARA QUÉ SIRVE -->
+  <section class="bloque" id="para-que">
+    <span class="pill">👋 Para qué sirve esto</span>
+    <h2>Para ordenar tu plata, primero hay que verla</h2>
+    <p>La buena noticia: no tenés que anotar nada a mano. Tus movimientos ya están guardados en tu banco, en Mercado Pago y en tu tarjeta; solo hay que bajarlos.</p>
+    <p>Esta guía te muestra cómo, paso a paso y solo con lo que te toca a vos. Con eso, en la sesión arrancamos directo a mirar tus números.</p>
+  </section>
+
+  <!-- 2. ANTES DE EMPEZAR -->
+  <section class="bloque" id="antes">
+    <span class="pill">🧰 Antes de empezar</span>
+    <h2>Lo que vas a necesitar</h2>
+    <div class="card">
+      <ul>
+        <li><strong>Mejor en la compu:</strong> algunas apps no dejan descargar desde el celu.</li>
+        <li><strong>Tené a mano tus claves:</strong> home banking, Mercado Pago y, si facturás, tu clave fiscal de ARCA.</li>
+        <li><strong>Cuántos meses:</strong> de 3 a 6, lo que te resulte cómodo.</li>
+        <li><strong>Cuánto tiempo:</strong> de 30 a 40 minutos si te sentás y bajás todo de una vez. Si es tu primera vez, date un poco más de margen.</li>
+        <li><strong>Armá una carpeta</strong> en tu Drive o en tu compu, por ejemplo "Mis números". Nombrá cada archivo con el mes y la fuente: <em>"2026-11 Mercado Pago"</em>, <em>"2026-11 Tarjeta Visa"</em>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. TU REFLEXIÓN -->
+  <section class="bloque" id="reflexion">
+    <span class="pill">✍️ Tu reflexión</span>
+    <h2>La otra mitad de la historia</h2>
+    <p>Tus números cuentan la mitad de la historia; la otra mitad está en cómo pensás y sentís la plata. Tildá las frases que te suenan y abajo te aparecen tus preguntas. Respondelas en papel y lápiz.</p>
+    <div class="card rosa">
+      <ul>
+        <li>No hay respuestas correctas ni incorrectas. Nadie te va a juzgar.</li>
+        <li>Escribí lo primero que te salga. Si alguna no te sale, salteala.</li>
+        <li>Te lleva de 20 a 30 minutos. Prepará tu momento: un mate, un café o un chocolate, tu música de fondo. Este rato es para vos.</li>
+        <li>Al arrancar la sesión charlamos lo que quieras compartir.</li>
+      </ul>
+    </div>
+
+    <h3>¿Cuáles de estas frases te suenan?</h3>
+    <div class="checks frases" id="frases"></div>
+
+    <h3>Tus preguntas</h3>
+    <div class="card">
+      <h4>Hoy</h4>
+      <ol>
+        <li>Cuando abrís el home banking o Mercado Pago, ¿qué sentís? Decilo en una palabra.</li>
+        <li>¿Qué parte de cómo manejás tu plata hoy sí funciona? ¿Y cuál te raspa?</li>
+        <li>¿En qué te da culpa gastar? ¿Y en qué gastás sin culpa?</li>
+      </ol>
+      <h4>De dónde viene</h4>
+      <ol start="4">
+        <li>¿Cómo se hablaba de plata en tu casa cuando eras chico o chica?</li>
+        <li>¿Qué frase sobre la plata escuchabas seguido?</li>
+      </ol>
+      <h4>Hacia dónde vas</h4>
+      <ol start="6">
+        <li>¿Para qué querés tu plata? ¿Qué querés vivir gracias a ella?</li>
+        <li>¿Cómo te querés sentir con tu plata dentro de 3 meses?</li>
+      </ol>
+    </div>
+
+    <div id="modulos"></div>
+    <p class="vacio" id="sin-modulos">Cuando tildes las frases que te suenan, acá te aparecen preguntas extra pensadas para vos.</p>
+
+    <div class="card">
+      <h4>Para cerrar</h4>
+      <ol>
+        <li>Después de contestar todo, ¿qué te llevás? ¿Algo te sorprendió?</li>
+        <li>Completá: "Sería genial si con mi plata…"</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. FUENTES DE INFORMACIÓN -->
+  <section class="bloque" id="fuentes">
+    <span class="pill">🗂️ Tus fuentes de información</span>
+    <h2>¿Por dónde se mueve tu plata?</h2>
+    <p>Tildá todo lo que uses. Abajo te aparecen solo los pasos que te tocan.</p>
+    <div class="checks" id="canales">
+      <label><input type="checkbox" value="banco"> 🏦 Banco</label>
+      <label><input type="checkbox" value="mp"> 📲 Mercado Pago</label>
+      <label><input type="checkbox" value="billetera"> 📱 Otra billetera virtual</label>
+      <label><input type="checkbox" value="tarjeta"> 💳 Tarjeta de crédito</label>
+      <label><input type="checkbox" value="arca"> 🧾 Facturación (ARCA)</label>
+      <label><input type="checkbox" value="efectivo"> 💵 Efectivo</label>
+      <label><input type="checkbox" value="otros"> ➕ Otros</label>
+    </div>
+    <p class="vacio" id="sin-canales">Tildá al menos una opción para ver tus pasos.</p>
+
+    <div class="card canal oculto" data-canal="banco">
+      <h3>🏦 Banco</h3>
+      <ul>
+        <li><strong>Galicia:</strong> seguí el instructivo. <br><a class="boton" href="#LINK-GALICIA" target="_blank" rel="noopener">Ver instructivo de Galicia</a></li>
+        <li><strong>Otro banco:</strong> en tu home banking buscá "Movimientos" y la opción de descargar en Excel. Si no la tiene, bajá el resumen mensual en PDF.</li>
+        <li>Si tenés más de una cuenta (pesos, dólares), bajá todas.</li>
+      </ul>
+    </div>
+    <div class="card canal oculto" data-canal="mp">
+      <h3>📲 Mercado Pago</h3>
+      <p>Seguí el instructivo. Bajás un Excel por mes y dejás programado el reporte mensual, así no lo tenés que volver a hacer.</p>
+      <a class="boton" href="#LINK-MP" target="_blank" rel="noopener">Ver instructivo de Mercado Pago</a>
+    </div>
+    <div class="card canal oculto" data-canal="billetera">
+      <h3>📱 Otra billetera virtual</h3>
+      <p>En la app buscá "Movimientos" o "Resumen" y la opción de descargar. Si no la encontrás, escribime y lo vemos.</p>
+    </div>
+    <div class="card canal oculto" data-canal="tarjeta">
+      <h3>💳 Tarjeta de crédito</h3>
+      <p>Bajá los resúmenes en PDF de los meses que elegiste, desde la app o el home banking. Ahí están las cuotas que vienen. Si tenés más de una tarjeta, bajá todas.</p>
+    </div>
+    <div class="card canal oculto" data-canal="arca">
+      <h3>🧾 Facturación (ARCA)</h3>
+      <p>Seguí el instructivo. Ojo: facturar no es lo mismo que cobrar. En la sesión cruzamos lo que facturaste con lo que te entró.</p>
+      <a class="boton" href="#LINK-ARCA" target="_blank" rel="noopener">Ver instructivo de ARCA</a>
+    </div>
+    <div class="card canal oculto" data-canal="efectivo">
+      <h3>💵 Efectivo</h3>
+      <p>No hace falta detallar cada gasto. Alcanza con un número por mes, a grandes rasgos: cuánto entró y cuánto gastaste. Si tenés ingresos en negro, anotalos igual, aunque sea aproximado.</p>
+    </div>
+    <div class="card canal oculto" data-canal="otros">
+      <h3>➕ Otros</h3>
+      <p>Contame cuál por mensaje y lo vemos.</p>
+    </div>
+  </section>
+
+  <!-- 5. LO QUE ENTRÓ Y SALIÓ -->
+  <section class="bloque" id="entro-salio">
+    <span class="pill">💰💸 Lo que te entró y lo que te salió</span>
+    <h2>Hacete una idea, sin ordenar nada</h2>
+    <p>Antes de la sesión, mirá tus archivos y hacete una idea de qué es cada cosa. No tenés que ordenar nada: eso lo hacemos en la sesión.</p>
+
+    <h3>Tu regla de exacto vs. rápido</h3>
+    <p>Más vale un número aproximado hoy que uno exacto que nunca llega. Poné tu propia regla:</p>
+    <div class="regla">"Si un monto es menos del <span class="hueco">&nbsp;</span>% de lo que me entra en el mes y encontrarlo me lleva más de <span class="hueco">&nbsp;</span> minutos, lo estimo y sigo."</div>
+    <p class="nota">Te sugerimos 10% y 10 minutos, pero elegí lo que te parezca.</p>
+
+    <div class="card">
+      <h3>💰 Lo que te entró <span class="nota">(mirando hacia atrás)</span></h3>
+      <ul>
+        <li><strong>Todos los meses, mismo monto:</strong> sueldo, mensualidad, un alquiler que cobrás.</li>
+        <li><strong>Todos los meses, monto que cambia:</strong> trabajos por tu cuenta, comisiones, horas extra, propinas.</li>
+        <li><strong>Una sola vez:</strong> aguinaldo, bono, venta de algo, plata que te regalaron, una devolución.</li>
+      </ul>
+      <p class="nota">Lo que viene hacia adelante lo vemos en la segunda sesión.</p>
+    </div>
+
+    <div class="card">
+      <h3>💸 Lo que te salió <span class="nota">(mirando hacia atrás)</span></h3>
+      <ul>
+        <li><strong>Fijos:</strong> se repiten todos los meses y cuesta cambiarlos. Alquiler, expensas, servicios, prepaga, gimnasio, suscripciones.</li>
+        <li><strong>Variables:</strong> cambian mes a mes y ahí tenés más margen. Súper, delivery, salidas, transporte, ropa.</li>
+        <li><strong>Cuotas:</strong> lo que pagás en partes con la tarjeta.</li>
+        <li><strong>De una sola vez:</strong> vacaciones, regalos, un arreglo, un electrodoméstico.</li>
+        <li><strong>Ahorro:</strong> no es un gasto, pero también sale de tu cuenta. Plazo fijo, dólares, inversiones.</li>
+      </ul>
+    </div>
+
+    <div class="card rosa">
+      <h3>👀 Lo que no cuenta <span class="nota">(para no contar dos veces)</span></h3>
+      <ul>
+        <li>Pasar plata entre tus propias cuentas (por ejemplo, del banco a Mercado Pago).</li>
+        <li>Pagar la tarjeta desde el banco: esos gastos ya están en el resumen de la tarjeta. Si pagaste solo el mínimo, lo que quedó sin pagar genera intereses: eso lo miramos aparte en la sesión.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. ARCHIVOS -->
+  <section class="bloque" id="archivos">
+    <span class="pill">🔒 Tus archivos son tuyos</span>
+    <h2>No hace falta que me mandes nada</h2>
+    <p>Tus archivos quedan en tu carpeta y los abrimos en la sesión, desde tu pantalla.</p>
+  </section>
+
+  <!-- 7. FAQ -->
+  <section class="bloque" id="faq">
+    <span class="pill">❓ Dudas frecuentes</span>
+    <h2>Por si te trabás</h2>
+    <details class="faq">
+      <summary>No encuentro la opción de descargar en Excel los movimientos de mi banco, billetera o tarjeta.</summary>
+      <p>Bajá el resumen en PDF, también sirve. Si no aparece ninguna de las dos opciones, escribime.</p>
+    </details>
+    <details class="faq">
+      <summary>¿Tengo que bajar la misma cantidad de meses en todas las fuentes?</summary>
+      <p>No necesariamente. Cada lugar deja bajar distinto: por ejemplo, el banco puede darte los últimos 12 meses y Mercado Pago hasta 90 días por vez. Bajá lo que puedas de los meses que elegiste, y si falta alguno lo vemos en la sesión.</p>
+    </details>
+    <details class="faq">
+      <summary>Me olvidé la clave fiscal o no tengo.</summary>
+      <p>La sacás o la recuperás desde la app de ARCA, en "Solicitar o recuperar clave fiscal". Necesitás tu DNI en tarjeta y el celu con cámara. Te va a pedir escanear el DNI y hacer unos gestos frente a la cámara, así que buscá un lugar con buena luz.</p>
+      <a class="boton" href="https://www.arca.gob.ar/guias/paso-a-paso/Guia-como-solicitar-clave-fiscal.pdf" target="_blank" rel="noopener">Guía oficial</a>
+      <a class="boton" href="https://www.youtube.com/watch?v=Ce4pD17aIik" target="_blank" rel="noopener">Video</a>
+    </details>
+    <details class="faq">
+      <summary>Tengo una cuenta compartida (con mi pareja, familia).</summary>
+      <p>Bajala igual. En la sesión vemos qué parte es tuya.</p>
+    </details>
+    <details class="faq">
+      <summary>Tengo plata en dólares.</summary>
+      <p>Bajá también esa cuenta, aunque tenga pocos movimientos.</p>
+    </details>
+  </section>
+
+  <!-- 8. LISTO -->
+  <section class="final" id="listo">
+    <h2>🎉 ¡Listo!</h2>
+    <p>Para la sesión 1 traés:</p>
+    <ul>
+      <li>Tu reflexión escrita</li>
+      <li>Tus archivos en tu carpeta</li>
+      <li>Tu regla de exacto vs. rápido</li>
+    </ul>
+    <p>Este es tu compromiso con tu proceso, porque esto es para vos. Si te trabás con algo, escribime. ¡Nos vemos en la sesión!</p>
+  </section>
+
+  <footer>Lo que tildás en esta página queda solo en tu navegador. No se guarda ni se manda a ningún lado.</footer>
+</main>
+
+<script>
+  // Frases del checklist y su familia (se muestran mezcladas)
+  const FRASES = [
+    ["No soy de números", "numeros"],
+    ["La plata se me va rápido", "alcanza"],
+    ["La plata cambia a las personas", "mala"],
+    ["Me lo merezco después de la semana que tuve", "merezco"],
+    ["Pedir un aumento es pedir de más", "ganar"],
+    ["Con la inflación no tiene sentido ahorrar", "pais"],
+    ["Prefiero no saber cuánto gasté", "numeros"],
+    ["Con lo que gano no se puede ahorrar", "alcanza"],
+    ["Hablar de plata queda mal", "mala"],
+    ["En cuotas no se siente", "merezco"],
+    ["No sé si merezco ganar más", "ganar"],
+    ["En este país no se puede planificar", "pais"],
+    ["Las finanzas son para expertos", "numeros"],
+    ["Voy a ahorrar cuando gane más", "alcanza"],
+    ["Querer más plata es de ambición", "mala"],
+    ["La vida es una sola", "merezco"],
+    ["Cobrar por lo que me gusta está mal", "ganar"],
+    ["Soy joven, ya habrá tiempo", "pais"]
+  ];
+
+  const MODULOS = {
+    numeros: {
+      titulo: "🔢 No soy de números",
+      preguntas: [
+        "¿Qué te imaginás que vas a encontrar si mirás tus números?",
+        "¿De qué te protege no mirar?",
+        "¿En qué otra parte de tu vida sí tenés orden (tu trabajo, tu agenda, tu placard)?",
+        "¿Quién te dijo que no eras de números?"
+      ],
+      frase: "El orden no es talento: es un sistema."
+    },
+    alcanza: {
+      titulo: "🕳️ Nunca me alcanza",
+      preguntas: [
+        "¿Hubo algún mes en que te alcanzó? ¿Qué fue distinto?",
+        "Si ganaras el doble, ¿creés que llegarías con lo justo igual? ¿Por qué?",
+        "¿Qué sí tenés hoy, y a dónde se está yendo?"
+      ],
+      frase: "No necesito ganar más para empezar: puedo empezar con poco."
+    },
+    mala: {
+      titulo: "😈 La plata es mala",
+      preguntas: [
+        "¿Conocés a alguien con plata que sea buena persona?",
+        "¿Qué pensaría tu familia si te fuera muy bien económicamente?",
+        "¿Qué harías de bueno si tuvieras más plata?"
+      ],
+      frase: "La plata amplifica lo que ya soy."
+    },
+    merezco: {
+      titulo: "🛍️ Me lo merezco",
+      preguntas: [
+        "¿Qué sentís justo antes de comprar algo que no tenías planeado? ¿Y una semana después?",
+        "¿Qué compra recordás con cariño y cuál con culpa?",
+        "¿Qué otra cosa te da esa sensación de mimo sin costar plata?"
+      ],
+      frase: "Cuidar mi plata también es cuidarme."
+    },
+    ganar: {
+      titulo: "🙈 No merezco ganar más",
+      preguntas: [
+        "¿Cuándo fue la última vez que pediste algo por tu trabajo (aumento, reconocimiento, cobrar más)? ¿Qué pasó?",
+        "¿Qué tendrías que hacer o ser para sentir que merecés ganar más? ¿Quién puso esa vara?",
+        "¿Qué le dirías a alguien que querés si pensara esto de sí?"
+      ],
+      frase: "Mi trabajo vale y puedo pedirlo."
+    },
+    pais: {
+      titulo: "⏳ En este país no se puede planificar",
+      preguntas: [
+        "¿Qué te gustaría tener resuelto dentro de un año?",
+        "¿Qué decisión de hoy te agradecería tu yo de dentro de un año?",
+        "¿Qué sí depende de vos, aunque el país no?"
+      ],
+      frase: "No controlo el país, pero sí mi próximo paso."
+    }
+  };
+  const ORDEN = ["numeros", "alcanza", "mala", "merezco", "ganar", "pais"];
+  const MAX_MODULOS = 2;
+  const CLAVE = "tus-numeros-v1";
+
+  const guardado = (() => { try { return JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch (e) { return {}; } })();
+  const guardar = (datos) => { try { localStorage.setItem(CLAVE, JSON.stringify(datos)); } catch (e) {} };
+
+  // Armar el checklist de frases
+  const cajaFrases = document.getElementById("frases");
+  FRASES.forEach(([texto, familia], i) => {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.dataset.familia = familia;
+    input.dataset.i = i;
+    input.checked = (guardado.frases || []).includes(i);
+    label.append(input, document.createTextNode(" " + texto));
+    cajaFrases.append(label);
+  });
+
+  function actualizarModulos() {
+    const tildadas = [...cajaFrases.querySelectorAll("input:checked")];
+    const cuenta = {};
+    tildadas.forEach(inp => { cuenta[inp.dataset.familia] = (cuenta[inp.dataset.familia] || 0) + 1; });
+    const elegidas = ORDEN.filter(f => cuenta[f])
+      .sort((a, b) => cuenta[b] - cuenta[a] || ORDEN.indexOf(a) - ORDEN.indexOf(b))
+      .slice(0, MAX_MODULOS);
+
+    const cont = document.getElementById("modulos");
+    cont.replaceChildren();
+    elegidas.forEach(f => {
+      const m = MODULOS[f];
+      const card = document.createElement("div");
+      card.className = "card modulo aparece";
+      const h = document.createElement("h4"); h.textContent = m.titulo;
+      const ol = document.createElement("ol");
+      m.preguntas.forEach(p => { const li = document.createElement("li"); li.textContent = p; ol.append(li); });
+      const fr = document.createElement("div"); fr.className = "frase-probar";
+      fr.textContent = "Frase para probar: \u201C" + m.frase + "\u201D";
+      card.append(h, ol, fr);
+      cont.append(card);
+    });
+    document.getElementById("sin-modulos").classList.toggle("oculto", elegidas.length > 0);
+    guardado.frases = tildadas.map(inp => Number(inp.dataset.i));
+    guardar(guardado);
+  }
+
+  const cajaCanales = document.getElementById("canales");
+  cajaCanales.querySelectorAll("input").forEach(inp => {
+    inp.checked = (guardado.canales || []).includes(inp.value);
+  });
+
+  function actualizarCanales() {
+    const activos = [...cajaCanales.querySelectorAll("input:checked")].map(i => i.value);
+    document.querySelectorAll(".canal").forEach(el => {
+      const mostrar = activos.includes(el.dataset.canal);
+      if (mostrar && el.classList.contains("oculto")) el.classList.add("aparece");
+      el.classList.toggle("oculto", !mostrar);
+    });
+    document.getElementById("sin-canales").classList.toggle("oculto", activos.length > 0);
+    guardado.canales = activos;
+    guardar(guardado);
+  }
+
+  cajaFrases.addEventListener("change", actualizarModulos);
+  cajaCanales.addEventListener("change", actualizarCanales);
+  actualizarModulos();
+  actualizarCanales();
+</script>
+</body>
+</html>
