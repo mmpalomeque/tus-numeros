@@ -186,49 +186,16 @@
   <section class="bloque" id="reflexion">
     <span class="pill">✍️ Tu reflexión</span>
     <h2>La otra mitad de la historia</h2>
-    <p>Tus números cuentan la mitad de la historia; la otra mitad está en cómo pensás y sentís la plata. Tildá las frases que te suenan y abajo te aparecen tus preguntas. Respondelas en papel y lápiz.</p>
+    <p>Tus números cuentan la mitad de la historia; la otra mitad está en cómo pensás y sentís la plata. Para eso armé una plantilla en Canva: abrís el link, Canva te arma una copia solo para vos y respondés ahí mismo. Si preferís, imprimila y completala a mano.</p>
     <div class="card rosa">
       <ul>
         <li>No hay respuestas correctas ni incorrectas. Nadie te va a juzgar.</li>
         <li>Escribí lo primero que te salga. Si alguna no te sale, salteala.</li>
         <li>Te lleva de 20 a 30 minutos. Prepará tu momento: un mate, un café o un chocolate, tu música de fondo. Este rato es para vos.</li>
-        <li>Al arrancar la sesión charlamos lo que quieras compartir.</li>
+        <li>Tus respuestas son tuyas. Al arrancar la sesión charlamos lo que quieras compartir.</li>
       </ul>
     </div>
-
-    <h3>¿Cuáles de estas frases te suenan?</h3>
-    <div class="checks frases" id="frases"></div>
-
-    <h3>Tus preguntas</h3>
-    <div class="card">
-      <h4>Hoy</h4>
-      <ol>
-        <li>Cuando abrís el home banking o Mercado Pago, ¿qué sentís? Decilo en una palabra.</li>
-        <li>¿Qué parte de cómo manejás tu plata hoy sí funciona? ¿Y cuál te raspa?</li>
-        <li>¿En qué te da culpa gastar? ¿Y en qué gastás sin culpa?</li>
-      </ol>
-      <h4>De dónde viene</h4>
-      <ol start="4">
-        <li>¿Cómo se hablaba de plata en tu casa cuando eras chico o chica?</li>
-        <li>¿Qué frase sobre la plata escuchabas seguido?</li>
-      </ol>
-      <h4>Hacia dónde vas</h4>
-      <ol start="6">
-        <li>¿Para qué querés tu plata? ¿Qué querés vivir gracias a ella?</li>
-        <li>¿Cómo te querés sentir con tu plata dentro de 3 meses?</li>
-      </ol>
-    </div>
-
-    <div id="modulos"></div>
-    <p class="vacio" id="sin-modulos">Cuando tildes las frases que te suenan, acá te aparecen preguntas extra pensadas para vos.</p>
-
-    <div class="card">
-      <h4>Para cerrar</h4>
-      <ol>
-        <li>Después de contestar todo, ¿qué te llevás? ¿Algo te sorprendió?</li>
-        <li>Completá: "Sería genial si con mi plata…"</li>
-      </ol>
-    </div>
+    <a class="boton" href="#LINK-PLANTILLA-CREENCIAS" target="_blank" rel="noopener">Abrir mi plantilla de reflexión</a>
   </section>
 
   <!-- 4. FUENTES DE INFORMACIÓN -->
@@ -375,131 +342,10 @@
 </main>
 
 <script>
-  // Frases del checklist y su familia (se muestran mezcladas)
-  const FRASES = [
-    ["No soy de números", "numeros"],
-    ["La plata se me va rápido", "alcanza"],
-    ["La plata cambia a las personas", "mala"],
-    ["Me lo merezco después de la semana que tuve", "merezco"],
-    ["Pedir un aumento es pedir de más", "ganar"],
-    ["Con la inflación no tiene sentido ahorrar", "pais"],
-    ["Prefiero no saber cuánto gasté", "numeros"],
-    ["Con lo que gano no se puede ahorrar", "alcanza"],
-    ["Hablar de plata queda mal", "mala"],
-    ["En cuotas no se siente", "merezco"],
-    ["No sé si merezco ganar más", "ganar"],
-    ["En este país no se puede planificar", "pais"],
-    ["Las finanzas son para expertos", "numeros"],
-    ["Voy a ahorrar cuando gane más", "alcanza"],
-    ["Querer más plata es de ambición", "mala"],
-    ["La vida es una sola", "merezco"],
-    ["Cobrar por lo que me gusta está mal", "ganar"],
-    ["Soy joven, ya habrá tiempo", "pais"]
-  ];
-
-  const MODULOS = {
-    numeros: {
-      titulo: "🔢 No soy de números",
-      preguntas: [
-        "¿Qué te imaginás que vas a encontrar si mirás tus números?",
-        "¿De qué te protege no mirar?",
-        "¿En qué otra parte de tu vida sí tenés orden (tu trabajo, tu agenda, tu placard)?",
-        "¿Quién te dijo que no eras de números?"
-      ],
-      frase: "El orden no es talento: es un sistema."
-    },
-    alcanza: {
-      titulo: "🕳️ Nunca me alcanza",
-      preguntas: [
-        "¿Hubo algún mes en que te alcanzó? ¿Qué fue distinto?",
-        "Si ganaras el doble, ¿creés que llegarías con lo justo igual? ¿Por qué?",
-        "¿Qué sí tenés hoy, y a dónde se está yendo?"
-      ],
-      frase: "No necesito ganar más para empezar: puedo empezar con poco."
-    },
-    mala: {
-      titulo: "😈 La plata es mala",
-      preguntas: [
-        "¿Conocés a alguien con plata que sea buena persona?",
-        "¿Qué pensaría tu familia si te fuera muy bien económicamente?",
-        "¿Qué harías de bueno si tuvieras más plata?"
-      ],
-      frase: "La plata amplifica lo que ya soy."
-    },
-    merezco: {
-      titulo: "🛍️ Me lo merezco",
-      preguntas: [
-        "¿Qué sentís justo antes de comprar algo que no tenías planeado? ¿Y una semana después?",
-        "¿Qué compra recordás con cariño y cuál con culpa?",
-        "¿Qué otra cosa te da esa sensación de mimo sin costar plata?"
-      ],
-      frase: "Cuidar mi plata también es cuidarme."
-    },
-    ganar: {
-      titulo: "🙈 No merezco ganar más",
-      preguntas: [
-        "¿Cuándo fue la última vez que pediste algo por tu trabajo (aumento, reconocimiento, cobrar más)? ¿Qué pasó?",
-        "¿Qué tendrías que hacer o ser para sentir que merecés ganar más? ¿Quién puso esa vara?",
-        "¿Qué le dirías a alguien que querés si pensara esto de sí?"
-      ],
-      frase: "Mi trabajo vale y puedo pedirlo."
-    },
-    pais: {
-      titulo: "⏳ En este país no se puede planificar",
-      preguntas: [
-        "¿Qué te gustaría tener resuelto dentro de un año?",
-        "¿Qué decisión de hoy te agradecería tu yo de dentro de un año?",
-        "¿Qué sí depende de vos, aunque el país no?"
-      ],
-      frase: "No controlo el país, pero sí mi próximo paso."
-    }
-  };
-  const ORDEN = ["numeros", "alcanza", "mala", "merezco", "ganar", "pais"];
-  const MAX_MODULOS = 2;
   const CLAVE = "tus-numeros-v1";
 
   const guardado = (() => { try { return JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch (e) { return {}; } })();
   const guardar = (datos) => { try { localStorage.setItem(CLAVE, JSON.stringify(datos)); } catch (e) {} };
-
-  // Armar el checklist de frases
-  const cajaFrases = document.getElementById("frases");
-  FRASES.forEach(([texto, familia], i) => {
-    const label = document.createElement("label");
-    const input = document.createElement("input");
-    input.type = "checkbox";
-    input.dataset.familia = familia;
-    input.dataset.i = i;
-    input.checked = (guardado.frases || []).includes(i);
-    label.append(input, document.createTextNode(" " + texto));
-    cajaFrases.append(label);
-  });
-
-  function actualizarModulos() {
-    const tildadas = [...cajaFrases.querySelectorAll("input:checked")];
-    const cuenta = {};
-    tildadas.forEach(inp => { cuenta[inp.dataset.familia] = (cuenta[inp.dataset.familia] || 0) + 1; });
-    const elegidas = ORDEN.filter(f => cuenta[f])
-      .sort((a, b) => cuenta[b] - cuenta[a] || ORDEN.indexOf(a) - ORDEN.indexOf(b))
-      .slice(0, MAX_MODULOS);
-
-    const cont = document.getElementById("modulos");
-    cont.replaceChildren();
-    elegidas.forEach(f => {
-      const m = MODULOS[f];
-      const card = document.createElement("div");
-      card.className = "card modulo aparece";
-      const h = document.createElement("h4"); h.textContent = m.titulo;
-      const ol = document.createElement("ol");
-      m.preguntas.forEach(p => { const li = document.createElement("li"); li.textContent = p; ol.append(li); });
-      const fr = document.createElement("div"); fr.className = "frase-probar";
-      fr.textContent = "Frase para probar: \u201C" + m.frase + "\u201D";
-      card.append(h, ol, fr);
-      cont.append(card);
-    });
-    document.getElementById("sin-modulos").classList.toggle("oculto", elegidas.length > 0);
-    guardado.frases = tildadas.map(inp => Number(inp.dataset.i));
-    guardar(guardado);
-  }
 
   const cajaCanales = document.getElementById("canales");
   cajaCanales.querySelectorAll("input").forEach(inp => {
@@ -518,9 +364,7 @@
     guardar(guardado);
   }
 
-  cajaFrases.addEventListener("change", actualizarModulos);
   cajaCanales.addEventListener("change", actualizarCanales);
-  actualizarModulos();
   actualizarCanales();
 </script>
 </body>
